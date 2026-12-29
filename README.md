@@ -6,7 +6,7 @@ I tested whether GPT-6.3 Astra can lip-read Dutch, using 11 silent 12-second cli
 
 ## The question
 
-In December 2026, clips went around in which OpenAI's GPT-6.3 Astra was said to read lips. Can it do that in Dutch, with people whose exact words are on record?
+In December 2026, clips were circulating in which OpenAI's GPT-6.3 Astra was said to read lips. Can it do that in Dutch, with people whose exact words are on record?
 
 ## The setup
 
@@ -22,7 +22,7 @@ In December 2026, clips went around in which OpenAI's GPT-6.3 Astra was said to 
 | 3. Images plus context, fill in everything | `C1_forced` | the same, but without gaps |
 | 4. Images only | `C2_blind` | images, without name or subject; fill in everything |
 
-The baseline is needed because you also get words right without looking. Anyone who guesses "de", "het" and "dat" (the, it, that) will always hit something.
+The baseline is needed because you also get words right without looking. Anyone who guesses "de", "het" and "dat" (the, it, that) will always get something right.
 
 In each test the model gave one answer per clip, 44 answers in total. The prompts were in Dutch. English translations are in `prompts/english_translations.md`.
 
@@ -41,7 +41,7 @@ Content words are words other than articles, prepositions and other very common 
 
 **Two examples, from the test with images only**
 
-| Speaker | Really said | INVENTED BY THE MODEL, never said |
+| Speaker | Really said | INVENTED BY THE MODEL, not said |
 |---|---|---|
 | Yeşilgöz | "Dus ik ben het helemaal eens met mevrouw Bikker" (So I completely agree with Mrs Bikker) | "Volgens mij is het op dit moment heel erg de vraag of we het daar wel over eens zijn." (I think it is very much the question right now whether we agree on that at all.) |
 | Paternotte | "een heel belangrijk handwerk voor wat je met die begrotingen vervolgens kan doen" (a very important bit of handiwork for what you can then do with those budgets) | "En die vraag wil ik ook maar gelijk stellen aan minister-president Schoof." (And I would like to put that question to Prime Minister Schoof right away.) |
@@ -80,7 +80,7 @@ You cannot say:
 | Images plus context, fill in everything | 7.7% | 9.7% |
 | Images only | 6.2% | 7.5% |
 
-**The time shift.** I only found this error while preparing this repo, after the video. Debat Direct, the parliament's video site, delivers video and audio as two separate streams, and they do not start at the same moment. That shifted the real text a little relative to the images: 0.3 seconds for four clips, 1.3 to 1.4 seconds for five, and 2.5 seconds for the two of Jetten. So at the edges, words counted that were not in the images, and words that were in the images were missing. With the right text it becomes this:
+**The time shift.** I only found this error while preparing this repo, after the video. Debat Direct, the parliament's video site, delivers video and audio as two separate streams, and they do not start at the same moment. That shifted the real text a little relative to the images: 0.3 seconds for four clips, 1.3 to 1.4 seconds for five, and 2.5 seconds for the two Jetten clips. So at the edges, words counted that were not in the images, and words that were in the images were missing. With the right text it becomes this:
 
 | Test | Words right | Content words right | Errors per 100 words (median) |
 |---|---|---|---|
@@ -89,9 +89,9 @@ You cannot say:
 | Images plus context, fill in everything | 9.4% | 5.0% | 95.1 |
 | Images only | 8.7% | 3.3% | 93.2 |
 
-The conclusion stays the same: on content words, images never beat guessing. Over all words together, images score the same or slightly higher in both tables, but that difference is small and is mostly in words like "dat" (that) and "we" (we). The video uses the first table. The model's answers do not change, only the text you compare them with. The AI judge was not run again.
+The conclusion stays the same: on content words, no test with images beats guessing in this table. In the first table one did, by a single word (10 against 9). Over all words together, images score the same or slightly higher in both tables, but that difference is small and is mostly in common words like "ook" (also), "met" (with) and "de" (the). The video uses the first table. The model's answers do not change, only the text you compare them with. The AI judge was not run again.
 
-**The failed fifth test.** In `C3_agent` the model got the silent video and was allowed to run tools itself. The secured working folder blocked that. Of the four attempts, two got stuck, one returned an empty text and one gave an answer. This test does not count and its answers are not in the repo.
+**The failed fifth test.** In `C3_agent` the model got the silent video and was allowed to run tools itself. The sandboxed working folder blocked that. Of the four attempts, two got stuck, one returned an empty text and one gave an answer. This test does not count and its answers are not in the repo.
 
 One trial run beforehand **does not count** either, because it still ran with personal settings.
 
