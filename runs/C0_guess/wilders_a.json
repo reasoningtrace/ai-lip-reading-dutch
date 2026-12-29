@@ -1,6 +1,6 @@
 {
- "let_op": "Dit antwoord is door het model verzonnen of gegokt. De spreker heeft dit niet zo gezegd. Wat er echt is gezegd staat in echt_gezegd.",
- "echt_gezegd": "het is kiezersbedrog. En er zal politiek ook helemaal niets veranderen. Helemaal niets. Er wordt nog steeds niet gekozen tussen samenwerken met links of rechts.",
+ "warning": "The model invented or guessed this answer. The speaker did not say this. What was really said is in actually_said.",
+ "actually_said": "het is kiezersbedrog. En er zal politiek ook helemaal niets veranderen. Helemaal niets. Er wordt nog steeds niet gekozen tussen samenwerken met links of rechts.",
  "transcript": "Voorzitter, dit kabinet is op sterven na dood. Het enige wat deze drie partijen nog bij elkaar houdt, is de angst voor de kiezer. Ga naar huis en schrijf nieuwe verkiezingen uit.",
  "sentences": [
   {

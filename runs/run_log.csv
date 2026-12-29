@@ -1,4 +1,4 @@
-proef,fragment,gebeurtenissen,onderdelen,input_tokens,output_tokens,waarvan_redeneren
+condition,clip,events,items,input_tokens,output_tokens,of_which_reasoning
 C0_guess,bontenbal_b,thread.started turn.started item.completed turn.completed,agent_message,17337,352,186
 C0_guess,brekelmans_a,thread.started turn.started item.completed turn.completed,agent_message,17339,385,201
 C0_guess,brekelmans_b,thread.started turn.started item.completed turn.completed,agent_message,17339,259,81

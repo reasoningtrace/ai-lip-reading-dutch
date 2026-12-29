@@ -1,6 +1,6 @@
 {
- "let_op": "Dit antwoord is door het model verzonnen of gegokt. De spreker heeft dit niet zo gezegd. Wat er echt is gezegd staat in echt_gezegd.",
- "echt_gezegd": "toen GroenLinks PvdA bij zat en nu Pro, ook aangegeven dat het op inhoud, waar je elkaar wel ziet, dat je er ook prima kunt werken. Dus in de onderhandelingen of in de gesprekken, moet ik zeggen, van de afgelopen",
+ "warning": "The model invented or guessed this answer. The speaker did not say this. What was really said is in actually_said.",
+ "actually_said": "toen GroenLinks PvdA bij zat en nu Pro, ook aangegeven dat het op inhoud, waar je elkaar wel ziet, dat je er ook prima kunt werken. Dus in de onderhandelingen of in de gesprekken, moet ik zeggen, van de afgelopen",
  "transcript": "Ik heb dus ook als lid van de ministerraad, net als de premier, iets gezegd over de voorstellen die er op tafel liggen.",
  "sentences": [
   {

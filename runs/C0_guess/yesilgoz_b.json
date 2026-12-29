@@ -1,6 +1,6 @@
 {
- "let_op": "Dit antwoord is door het model verzonnen of gegokt. De spreker heeft dit niet zo gezegd. Wat er echt is gezegd staat in echt_gezegd.",
- "echt_gezegd": "fundament ook in de Tweede Kamer voor. Dus ik ben het helemaal eens met mevrouw Bikker en ik ben blij dat ze die thema's ook noemt waar dat ook afgelopen maanden wel echt goed gegaan is. Maar we kunnen onze ogen niet sluiten voor het",
+ "warning": "The model invented or guessed this answer. The speaker did not say this. What was really said is in actually_said.",
+ "actually_said": "fundament ook in de Tweede Kamer voor. Dus ik ben het helemaal eens met mevrouw Bikker en ik ben blij dat ze die thema's ook noemt waar dat ook afgelopen maanden wel echt goed gegaan is. Maar we kunnen onze ogen niet sluiten voor het",
  "transcript": "Voorzitter, ik snap heel goed dat mensen thuis denken, waar zijn ze in Den Haag in hemelsnaam mee bezig? We hebben gewoon een land te besturen.",
  "sentences": [
   {

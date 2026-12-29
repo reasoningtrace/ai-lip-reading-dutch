@@ -1,11 +1,11 @@
-"""Stap 1. Haalt twaalf vensters van 90 seconden op uit het Kamerdebat van 17 november 2026 (Debat Direct).
+"""Step 1. Downloads twelve 90-second windows from the Dutch parliamentary debate of 17 November 2026 (Debat Direct).
 
-Gebruik: python scripts/download.py          (alles)
-         python scripts/download.py jetten_a (alleen dit venster)
-Schrijft raw/<id>.mp4 (met geluid) en raw/<id>.pdt.txt (de starttijd van beeld en geluid).
+Usage: python scripts/download.py          (all windows)
+       python scripts/download.py jetten_a (only this window)
+Writes raw/<id>.mp4 (with sound) and raw/<id>.pdt.txt (the start times of video and audio).
 
-Let op: beeld en geluid zijn twee losse stromen en beginnen niet precies tegelijk. In raw/<id>.mp4 staan ze
-allebei op nul. Het verschil staat in het .pdt.txt-bestand en wordt verrekend in transcribe.py.
+Note: video and audio are two separate streams and do not start at exactly the same moment. In raw/<id>.mp4
+both start at zero. The difference is in the .pdt.txt file and is corrected for in transcribe.py.
 """
 import datetime as dt
 import os
@@ -19,7 +19,7 @@ BASE = "https://livestreaming.b67v2.tweedekamer.nl/2026-11-17/plenairezaal"
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RAW = os.path.join(ROOT, "raw")
 
-# id, spreker, partij, begin van het venster (Nederlandse tijd), seconden
+# id, speaker, party, start of the window (Dutch time), seconds
 WINDOWS = [
     ("paternotte_a", "Jan Paternotte", "D66", "2026-11-17T17:29:30", 90),
     ("paternotte_b", "Jan Paternotte", "D66", "2026-11-17T17:46:00", 90),
@@ -73,7 +73,7 @@ def one(w):
     wid, _, _, start, dur = w
     final = os.path.join(RAW, f"{wid}.mp4")
     if os.path.exists(final):
-        return f"{wid}: bestaat al"
+        return f"{wid}: already exists"
     end = add_seconds(start, dur)
     v = os.path.join(RAW, f"{wid}.v.mp4")
     a = os.path.join(RAW, f"{wid}.a.mp4")
@@ -85,7 +85,7 @@ def one(w):
     os.remove(a)
     with open(os.path.join(RAW, f"{wid}.pdt.txt"), "w") as f:
         f.write(f"video_pdt={pdt_v}\naudio_pdt={pdt_a}\n")
-    return f"{wid}: {nv} stukken beeld, {na} stukken geluid, begin {pdt_v}"
+    return f"{wid}: {nv} video segments, {na} audio segments, start {pdt_v}"
 
 
 if __name__ == "__main__":

@@ -1,8 +1,8 @@
-"""Extra. Schrijft uit wat er echt is gezegd: Whisper large-v3-turbo op het geluid, met een tijd per woord.
+"""Extra. Writes out what was really said: Whisper large-v3-turbo on the audio, with a time for each word.
 
-Alleen nodig als je zelf fragmenten kiest; de echte tekst van de elf fragmenten staat in data/fragmenten.json.
-De woordtijden worden omgerekend naar de tijd van het beeld (zie download.py). In de oorspronkelijke proef
-gebeurde dat niet; zie "De tijdverschuiving" in de README.
+Only needed if you choose clips yourself; the real text of the eleven clips is in data/clips.json.
+The word times are converted to the time of the video (see download.py). The original test did not do
+this; see "The time shift" in the README.
 """
 import datetime as dt
 import glob
@@ -13,7 +13,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
 def audio_offset(wid):
-    """Hoeveel seconden het geluid later begint dan het beeld (negatief: eerder)."""
+    """How many seconds later the audio starts than the video (negative: earlier)."""
     lines = open(os.path.join(ROOT, "raw", f"{wid}.pdt.txt")).read().split()
     t = {k: dt.datetime.fromisoformat(v.replace("Z", "+00:00")) for k, v in (x.split("=") for x in lines)}
     return (t["audio_pdt"] - t["video_pdt"]).total_seconds()
@@ -35,4 +35,4 @@ if __name__ == "__main__":
                  for seg in r["segments"] for w in seg.get("words", [])]
         with open(out, "w", encoding="utf-8") as h:
             json.dump({"text": r["text"].strip(), "words": words}, h, ensure_ascii=False, indent=1)
-        print(wid, len(words), "woorden", flush=True)
+        print(wid, len(words), "words", flush=True)

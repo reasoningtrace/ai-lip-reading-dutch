@@ -1,6 +1,6 @@
 {
- "let_op": "Dit antwoord is door het model verzonnen of gegokt. De spreker heeft dit niet zo gezegd. Wat er echt is gezegd staat in echt_gezegd.",
- "echt_gezegd": "ik heb daar in de afgelopen weken ook goede gesprekken over gehad met de heer Vermeer, overigens ook met de heer Eerdmans en de heer Stoffer. En ja, we zijn daar in die tijd niet uitgekomen. Maar we hebben wel goede gesprekken gehad en ook gekeken",
+ "warning": "The model invented or guessed this answer. The speaker did not say this. What was really said is in actually_said.",
+ "actually_said": "ik heb daar in de afgelopen weken ook goede gesprekken over gehad met de heer Vermeer, overigens ook met de heer Eerdmans en de heer Stoffer. En ja, we zijn daar in die tijd niet uitgekomen. Maar we hebben wel goede gesprekken gehad en ook gekeken",
  "transcript": "En volgens mij is ook de minister-president op dat punt heel duidelijk geweest. Maar laten we dat hier dan ook op een manier doen waarop we met elkaar verder kunnen.",
  "sentences": [
   {

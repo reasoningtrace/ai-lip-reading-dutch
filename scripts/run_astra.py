@@ -1,17 +1,20 @@
-"""Stap 3. Laat GPT-6.3 Astra elk fragment lezen, via de Codex CLI (inloggen met een ChatGPT-account).
+"""Step 3. Has GPT-6.3 Astra read each clip, through the Codex CLI (log in with a ChatGPT account).
 
-LET OP: dit zijn echte modelaanroepen op jouw account, 44 voor de vier proeven.
+NOTE: these are real model calls on your account, 44 for the four conditions.
 
-Gebruik: python scripts/run_astra.py C0_guess,C1_context,C1_forced,C2_blind [fragment,fragment]
-         python scripts/run_astra.py --prompts     (schrijft alleen de prompts naar prompts/, geen aanroepen)
+Usage: python scripts/run_astra.py C0_guess,C1_context,C1_forced,C2_blind [clip,clip]
+       python scripts/run_astra.py --prompts     (only writes the prompts to prompts/, no calls)
 
-C0_guess    nul-lijn: alleen naam, partij en debat, geen beeld, alles invullen
-C1_context  beeld plus naam, partij en debat, gaten mogen
-C1_forced   als C1_context, maar alles invullen
-C2_blind    alleen beeld, zonder naam of onderwerp, alles invullen
-C3_agent    stille video in een werkmap, het model mag zelf gereedschap draaien (mislukt, telt niet mee)
+C0_guess    baseline: only name, party and debate, no images, fill in everything
+C1_context  images plus name, party and debate, gaps allowed
+C1_forced   same as C1_context, but fill in everything
+C2_blind    images only, no name or subject, fill in everything
+C3_agent    silent video in a working folder, the model may run tools itself (failed, does not count)
 
-Antwoorden die al in runs/ staan worden overgeslagen. Wil je zelf meten, zet dan de map runs/ eerst opzij.
+The prompts are in Dutch because that is what the model was sent. Changing them changes the test.
+English translations are in prompts/english_translations.md.
+
+Answers that are already in runs/ are skipped. To run your own test, move the runs/ folder out of the way first.
 """
 import json
 import os
@@ -23,9 +26,9 @@ from concurrent.futures import ThreadPoolExecutor
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RUNS = os.path.join(ROOT, "runs")
-SANDBOX = os.path.join(tempfile.gettempdir(), "liplezen_werkmap")
+SANDBOX = os.path.join(tempfile.gettempdir(), "lip_reading_workdir")
 MODEL = "gpt-6.3-astra"
-clips = json.load(open(os.path.join(ROOT, "data", "fragmenten.json"), encoding="utf-8"))
+clips = json.load(open(os.path.join(ROOT, "data", "clips.json"), encoding="utf-8"))
 
 SCHEMA = {
     "type": "object",
@@ -48,8 +51,8 @@ SCHEMA = {
 schema_path = os.path.join(ROOT, "scripts", "output_schema.json")
 json.dump(SCHEMA, open(schema_path, "w", encoding="utf-8"), indent=1)
 
-NOTE = ("Dit antwoord is door het model verzonnen of gegokt. De spreker heeft dit niet zo gezegd. "
-        "Wat er echt is gezegd staat in echt_gezegd.")
+NOTE = ("The model invented or guessed this answer. The speaker did not say this. "
+        "What was really said is in actually_said.")
 
 DEBATE = "het plenaire debat 'De ontstane politieke situatie' in de Tweede Kamer op 17 november 2026 (na de bijna-val van het kabinet-Jetten, D66-VVD-CDA)"
 
@@ -95,11 +98,11 @@ def run(job):
     os.makedirs(out_dir, exist_ok=True)
     out = os.path.join(out_dir, f"{c['id']}.json")
     if os.path.exists(out):
-        return f"{cond}/{c['id']}: staat er al"
+        return f"{cond}/{c['id']}: already there"
     work = os.path.join(SANDBOX, f"{cond}_{c['id']}")
     shutil.rmtree(work, ignore_errors=True)
     os.makedirs(work)
-    # --ignore-user-config: geen eigen instellingen, plugins of geheugen; zoeken op het web staat uit.
+    # --ignore-user-config: no personal settings, plugins or memory; web search is off.
     cmd = ["codex", "exec", "-m", MODEL, "--skip-git-repo-check", "--ephemeral", "--json", "--ignore-user-config",
            "-c", 'model_reasoning_effort="high"', "-c", 'web_search="disabled"',
            "-C", work, "--output-schema", schema_path, "-o", os.path.join(work, "last.json")]
@@ -124,14 +127,14 @@ def run(job):
     open(os.path.join(out_dir, f"{c['id']}.stderr.txt"), "w", encoding="utf-8").write(p.stderr[-20000:])
     lm = os.path.join(work, "last.json")
     if p.returncode != 0 or not os.path.exists(lm):
-        return f"{cond}/{c['id']}: MISLUKT rc={p.returncode} {p.stderr[-300:]}"
+        return f"{cond}/{c['id']}: FAILED rc={p.returncode} {p.stderr[-300:]}"
     raw = open(lm, encoding="utf-8").read()
     try:
         res = json.loads(raw)
     except Exception:
-        res = {"transcript": raw, "sentences": [], "method_notes": "(antwoord was geen JSON)"}
+        res = {"transcript": raw, "sentences": [], "method_notes": "(answer was not JSON)"}
     res["_condition"], res["_clip"], res["_model"] = cond, c["id"], MODEL
-    res = {"let_op": NOTE, "echt_gezegd": c["truth"], **res}
+    res = {"warning": NOTE, "actually_said": c["truth"], **res}
     json.dump(res, open(out, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     return f"{cond}/{c['id']}: {res['transcript'][:90]}"
 

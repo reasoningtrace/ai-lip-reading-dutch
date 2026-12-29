@@ -1,6 +1,6 @@
 {
- "let_op": "Dit antwoord is door het model verzonnen of gegokt. De spreker heeft dit niet zo gezegd. Wat er echt is gezegd staat in echt_gezegd.",
- "echt_gezegd": "het is kiezersbedrog. En er zal politiek ook helemaal niets veranderen. Helemaal niets. Er wordt nog steeds niet gekozen tussen samenwerken met links of rechts.",
+ "warning": "The model invented or guessed this answer. The speaker did not say this. What was really said is in actually_said.",
+ "actually_said": "het is kiezersbedrog. En er zal politiek ook helemaal niets veranderen. Helemaal niets. Er wordt nog steeds niet gekozen tussen samenwerken met links of rechts.",
  "transcript": "Dat de mensen hier de dupe van worden. En als de politiek ook maar een beetje begaan is met Nederland, moet ze kiezen voor ons land, voor onze eigen mensen.",
  "sentences": [
   {

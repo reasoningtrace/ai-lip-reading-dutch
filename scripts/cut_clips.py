@@ -1,11 +1,11 @@
-"""Stap 2. Knipt uit raw/ de elf fragmenten van 12 seconden en maakt de beelden die het model kreeg.
+"""Step 2. Cuts the eleven 12-second clips out of raw/ and makes the images the model was given.
 
-Gebruik: python scripts/cut_clips.py            (alles)
-         python scripts/cut_clips.py jetten_a   (alleen dit fragment)
-Leest de vaste begintijden en gezichtsposities uit data/fragmenten.json en schrijft per fragment in clips/<id>/:
-  silent.mp4           12 seconden zonder geluid
-  grids/grid_01..06    150 uitsneden van het gezicht (12,5 per seconde, 224x224), in zes rasters van 5x5
-  context_frame.jpg    een volledig beeld, alleen gebruikt in de proeven met context
+Usage: python scripts/cut_clips.py            (all clips)
+       python scripts/cut_clips.py jetten_a   (only this clip)
+Reads the fixed start times and face positions from data/clips.json and writes to clips/<id>/ for each clip:
+  silent.mp4           12 seconds without sound
+  grids/grid_01..06    150 crops of the face (12.5 per second, 224x224), in six grids of 5x5
+  context_frame.jpg    one full frame, only used in the conditions with context
 """
 import json
 import os
@@ -26,7 +26,7 @@ def cut(c):
     silent = os.path.join(d, "silent.mp4")
     subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-ss", str(c["start"]), "-i", src, "-t", str(CLIPLEN),
                     "-an", "-c:v", "libx264", "-crf", "18", silent], check=True)
-    fx, fy, fw = (c["gezicht"][k] for k in ("midden_x", "midden_y", "breedte"))
+    fx, fy, fw = (c["face"][k] for k in ("center_x", "center_y", "width"))
     half = int(fw * 0.85)
     y0, y1 = int(fy - half * 0.8), int(fy + half * 1.2)
     x0, x1 = int(fx - half), int(fx + half)
@@ -36,7 +36,7 @@ def cut(c):
         ok, fr = cap.read()
         if not ok:
             break
-        if i % 2 == 0:  # 25 beelden per seconde wordt 12,5
+        if i % 2 == 0:  # 25 frames per second becomes 12.5
             crop = fr[max(0, y0):y1, max(0, x0):x1]
             frames.append(cv2.resize(crop, (224, 224), interpolation=cv2.INTER_CUBIC))
         i += 1
@@ -53,6 +53,6 @@ def cut(c):
 
 if __name__ == "__main__":
     only = set(sys.argv[1:])
-    for c in json.load(open(os.path.join(ROOT, "data", "fragmenten.json"), encoding="utf-8")):
+    for c in json.load(open(os.path.join(ROOT, "data", "clips.json"), encoding="utf-8")):
         if not only or c["id"] in only:
-            print(c["id"], cut(c), "uitsneden", flush=True)
+            print(c["id"], cut(c), "crops", flush=True)

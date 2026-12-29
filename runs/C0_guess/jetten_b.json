@@ -1,6 +1,6 @@
 {
- "let_op": "Dit antwoord is door het model verzonnen of gegokt. De spreker heeft dit niet zo gezegd. Wat er echt is gezegd staat in echt_gezegd.",
- "echt_gezegd": "het kabinet in samenspraak met de coalitiefracties heel duidelijk kiezen met welke partijen we dat gaan doen, zodat je die gesprekken ook goed kan afronden met elkaar. Maar we constateren ook dat heel veel partijen hier vanavond zeggen wij willen",
+ "warning": "The model invented or guessed this answer. The speaker did not say this. What was really said is in actually_said.",
+ "actually_said": "het kabinet in samenspraak met de coalitiefracties heel duidelijk kiezen met welke partijen we dat gaan doen, zodat je die gesprekken ook goed kan afronden met elkaar. Maar we constateren ook dat heel veel partijen hier vanavond zeggen wij willen",
  "transcript": "Voorzitter, heel veel mensen in Nederland zullen zich de afgelopen dagen hebben afgevraagd waar we hier in Den Haag mee bezig zijn. En dat begrijp ik heel goed.",
  "sentences": [
   {

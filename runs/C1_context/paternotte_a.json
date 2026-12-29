@@ -1,6 +1,6 @@
 {
- "let_op": "Dit antwoord is door het model verzonnen of gegokt. De spreker heeft dit niet zo gezegd. Wat er echt is gezegd staat in echt_gezegd.",
- "echt_gezegd": "op de begroting, dan kunnen we daarmee stappen zetten naar die oppositiepartijen en dan kan daar op die manier steun ontstaan. Dat is niet gebeurd. Dat is niet gelukt. In ieder geval niet voor het belastingplan. Dus dat zal op een andere manier moeten. En ik lees ook",
+ "warning": "The model invented or guessed this answer. The speaker did not say this. What was really said is in actually_said.",
+ "actually_said": "op de begroting, dan kunnen we daarmee stappen zetten naar die oppositiepartijen en dan kan daar op die manier steun ontstaan. Dat is niet gebeurd. Dat is niet gelukt. In ieder geval niet voor het belastingplan. Dus dat zal op een andere manier moeten. En ik lees ook",
  "transcript": "[…] de manier waarop we met de oppositiepartijen […] hoe we met elkaar verder moeten. Daar […] even […] op. En dat is ook meteen mijn punt. Ik zei […]",
  "sentences": [
   {

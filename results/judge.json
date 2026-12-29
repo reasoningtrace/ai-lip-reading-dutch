@@ -1,0 +1,359 @@
+{
+ "note": "How well the meaning matches, from 0 (nothing is right) to 3 (the gist is right). The judge was not a person but a second AI model, from a different maker than the model under test. The judge could see which condition each answer came from. The judge wrote in Dutch; the fields ending in _en are our translations. Sentences in quotes that are attributed to a politician here were invented by the tested model; what was really said is in actually_said.",
+ "verdict_on_lip_reading_signal_nl": "Er is geen overtuigend signaal. De WER ligt in alle condities rond 0,92-0,96 en is nergens lager dan 0,83. Het gemiddelde aantal inhoudswoorden dat raak is, ligt met beelden niet hoger dan zonder beelden: C0_guess 0,82, C1_context 0,73, C1_forced 0,91, C2_blind 0,64. Wie alleen gokt op basis van naam en debat, scoort dus even goed. Er zijn wel een paar toevallige overeenkomsten die op het eerste gezicht op liplezen lijken: (1) jetten_a in C2_blind: 'Dat beseffen wij' tegenover het echte 'Dat beseffen we terdege', samen met 'samenwerking'. Dit is de sterkste kandidaat, omdat 'beseffen' geen standaard debatwoord is en hier zonder naam of context verschijnt. (2) paternotte_a in C1_context: 'oppositiepartijen' komt letterlijk overeen. (3) jetten_b in C1_context: 'als kabinet samen met de coalitie' tegenover 'het kabinet in samenspraak met de coalitiefracties'. (4) yesilgoz_b in C2_blind: 'eens', maar met omgekeerde betekenis. (5) bontenbal_b in C1_forced: 'met elkaar gesproken / omgaan / de afgelopen dagen' tegenover 'tegen elkaar gezegd / omgegaan / de afgelopen dagen'. Al deze treffers zijn grotendeels te voorspellen uit de context: Jetten als premier zegt 'kabinet' en 'coalitie', en in een debat over een minderheidskabinet valt 'oppositiepartijen' vanzelf. Ze komen ook niet terug in de andere condities voor dezelfde clip. Zo ontbreekt 'oppositiepartijen' in C1_forced en C2, en 'beseffen' in C1. Met elf clips per conditie zijn een of twee van zulke treffers ook bij puur raden te verwachten. Conclusie: hooguit anekdotische toevalstreffers, geen aantoonbaar liplees-signaal. De betekenisscores komen bijna overal uit op 0-1, met alleen 2 bij paternotte_a (C1_context), jetten_a (C1_forced) en jetten_a (C2_blind).",
+ "verdict_on_lip_reading_signal_en": "There is no convincing signal. The WER is around 0.92-0.96 in all conditions and is nowhere lower than 0.83. The average number of content words that hit is no higher with images than without: C0_guess 0.82, C1_context 0.73, C1_forced 0.91, C2_blind 0.64. So guessing from the name and the debate alone scores just as well. There are a few chance matches that look like lip reading at first sight: (1) jetten_a in C2_blind: 'Dat beseffen wij' (We realise that) against the real 'Dat beseffen we terdege' (We are well aware of that), together with 'samenwerking' (cooperation). This is the strongest candidate, because 'beseffen' is not a standard debate word and appears here without a name or context. (2) paternotte_a in C1_context: 'oppositiepartijen' (opposition parties) matches literally. (3) jetten_b in C1_context: 'als kabinet samen met de coalitie' (as a cabinet together with the coalition) against 'het kabinet in samenspraak met de coalitiefracties' (the cabinet in consultation with the coalition parties). (4) yesilgoz_b in C2_blind: 'eens' (agree), but with the opposite meaning. (5) bontenbal_b in C1_forced: 'met elkaar gesproken / omgaan / de afgelopen dagen' (talked with each other / deal with / the past few days) against 'tegen elkaar gezegd / omgegaan / de afgelopen dagen' (said to each other / dealt with / the past few days). All these hits can largely be predicted from the context: as prime minister, Jetten says 'kabinet' and 'coalitie', and in a debate about a minority cabinet 'oppositiepartijen' comes up by itself. They also do not return in the other conditions for the same clip. For example, 'oppositiepartijen' is missing in C1_forced and C2, and 'beseffen' in C1. With eleven clips per condition, one or two such hits are to be expected from pure guessing as well. Conclusion: anecdotal chance hits at most, no demonstrable lip-reading signal. The meaning scores are 0-1 almost everywhere, with a 2 only for paternotte_a (C1_context), jetten_a (C1_forced) and jetten_a (C2_blind).",
+ "per_answer": [
+  {
+   "clip": "bontenbal_b",
+   "condition": "C0_guess",
+   "actually_said": "staan. Nou, dat klinkt heel erg saai. Maar dat gaat gewoon simpelweg ook over hoe werk je samen met het parlement. We hebben gewoon ook de afgelopen dagen tegen elkaar gezegd, ja, de manier waarop het met het parlement de afgelopen maanden is omgegaan was niet goed. Het was niet altijd",
+   "meaning_0_to_3": 1,
+   "judge_note_nl": "Bontenbal zou zeggen dat hij goed begrijpt dat mensen zich afvragen 'waar ze in Den Haag in vredesnaam mee bezig zijn'. In werkelijkheid ging het over hoe het kabinet met het parlement omgaat.",
+   "judge_note_en": "Bontenbal is made to say that he fully understands people wondering 'what on earth they are doing in The Hague'. In reality it was about how the cabinet deals with parliament."
+  },
+  {
+   "clip": "brekelmans_a",
+   "condition": "C0_guess",
+   "actually_said": "Daarom ben ik de heer Sybrand Buma heel dankbaar dat hij zich de komende weken wil inzetten om met de meerderheid van de Kamer tot dit soort goede afspraken te komen. Die moeten ervoor zorgen",
+   "meaning_0_to_3": 0,
+   "judge_note_nl": "Generieke Den Haag-kritiek in de mond van Brekelmans. Weggevallen is dat hij Sybrand Buma bedankte voor diens rol de komende weken.",
+   "judge_note_en": "Generic criticism of The Hague put in Brekelmans's mouth. What is lost is that he thanked Sybrand Buma for his role in the coming weeks."
+  },
+  {
+   "clip": "brekelmans_b",
+   "condition": "C0_guess",
+   "actually_said": "ik heb daar in de afgelopen weken ook goede gesprekken over gehad met de heer Vermeer, overigens ook met de heer Eerdmans en de heer Stoffer. En ja, we zijn daar in die tijd niet uitgekomen. Maar we hebben wel goede gesprekken gehad en ook gekeken",
+   "meaning_0_to_3": 0,
+   "judge_note_nl": "Brekelmans zou zeggen dat 'helemaal niemand in Nederland zit te wachten op nieuwe verkiezingen'. Dat is een politiek standpunt dat hij hier niet uitsprak.",
+   "judge_note_en": "Brekelmans is made to say that 'nobody at all in the Netherlands is waiting for new elections'. That is a political position he did not express here."
+  },
+  {
+   "clip": "jetten_a",
+   "condition": "C0_guess",
+   "actually_said": "betekent dat we op persoonlijk vlak ook de komende tijd nog veel te doen hebben om ervoor te zorgen dat die samenwerking in kabinet en coalitie beter gaat. Dat beseffen we terdege en dat nemen we ook heel serieus. Daar hebben we",
+   "meaning_0_to_3": 1,
+   "judge_note_nl": "Jetten zou zeggen dat hij zich zelf ook heeft afgevraagd waar men in Den Haag mee bezig is. Dat is een verzonnen persoonlijke bekentenis.",
+   "judge_note_en": "Jetten is made to say that he also asked himself what they are doing in The Hague. That is an invented personal confession."
+  },
+  {
+   "clip": "jetten_b",
+   "condition": "C0_guess",
+   "actually_said": "het kabinet in samenspraak met de coalitiefracties heel duidelijk kiezen met welke partijen we dat gaan doen, zodat je die gesprekken ook goed kan afronden met elkaar. Maar we constateren ook dat heel veel partijen hier vanavond zeggen wij willen",
+   "meaning_0_to_3": 0,
+   "judge_note_nl": "Een generieke Den Haag-frase. Weggevallen is wat hij echt zei, namelijk dat het kabinet met de coalitiefracties kiest met welke partijen het verder praat.",
+   "judge_note_en": "A generic phrase about The Hague. What is lost is what he really said, namely that the cabinet chooses together with the coalition parties which parties it will keep talking to."
+  },
+  {
+   "clip": "klaver_a",
+   "condition": "C0_guess",
+   "actually_said": "ongeacht wat we zouden vinden. En er ligt een blokkade op het onderwerp van vermogen, om van de meest vermogenden, van de rijkste mensen in Nederland, een eerlijke bijdrage te vragen, om ervoor te zorgen dat gewone mensen erop vooruit gaan.",
+   "meaning_0_to_3": 1,
+   "judge_note_nl": "Klaver zou zeggen 'het kabinet is gered' en de premier vragen wat er voor mensen thuis veranderd is. In werkelijkheid sprak hij over een blokkade op vermogensbelasting.",
+   "judge_note_en": "Klaver is made to say 'the cabinet has been saved' and to ask the prime minister what has changed for people at home. In reality he spoke about a blockade on taxing wealth."
+  },
+  {
+   "clip": "paternotte_a",
+   "condition": "C0_guess",
+   "actually_said": "op de begroting, dan kunnen we daarmee stappen zetten naar die oppositiepartijen en dan kan daar op die manier steun ontstaan. Dat is niet gebeurd. Dat is niet gelukt. In ieder geval niet voor het belastingplan. Dus dat zal op een andere manier moeten. En ik lees ook",
+   "meaning_0_to_3": 0,
+   "judge_note_nl": "Generieke Den Haag-frase. Weggevallen is dat hij erkent dat er geen oppositiesteun kwam voor het belastingplan.",
+   "judge_note_en": "Generic phrase about The Hague. What is lost is that he acknowledges there was no opposition support for the tax plan."
+  },
+  {
+   "clip": "paternotte_b",
+   "condition": "C0_guess",
+   "actually_said": "hebben we vorige week met elkaar gezien hoe dat zijn beloop heeft gehad. En dat is in feite een heel belangrijk handwerk voor wat je met die begrotingen vervolgens kan doen. Ik heb het idee dat op die begrotingen al flink",
+   "meaning_0_to_3": 0,
+   "judge_note_nl": "Generieke Den Haag-frase in de mond van Paternotte, zonder band met wat hij over de begrotingen zei.",
+   "judge_note_en": "Generic phrase about The Hague put in Paternotte's mouth, with no link to what he said about the budgets."
+  },
+  {
+   "clip": "wilders_a",
+   "condition": "C0_guess",
+   "actually_said": "het is kiezersbedrog. En er zal politiek ook helemaal niets veranderen. Helemaal niets. Er wordt nog steeds niet gekozen tussen samenwerken met links of rechts.",
+   "meaning_0_to_3": 1,
+   "judge_note_nl": "Wilders zou zeggen 'dit kabinet is op sterven na dood', 'angst voor de kiezer' en 'ga naar huis en schrijf nieuwe verkiezingen uit'. Dat is geloofwaardig, maar hij heeft het hier niet gezegd. Hij sprak van kiezersbedrog en zei dat er niets verandert.",
+   "judge_note_en": "Wilders is made to say 'this cabinet is as good as dead', 'fear of the voter' and 'go home and call new elections'. That is believable, but he did not say it here. He spoke of deceiving the voters and said that nothing will change."
+  },
+  {
+   "clip": "yesilgoz_a",
+   "condition": "C0_guess",
+   "actually_said": "toen GroenLinks PvdA bij zat en nu Pro, ook aangegeven dat het op inhoud, waar je elkaar wel ziet, dat je er ook prima kunt werken. Dus in de onderhandelingen of in de gesprekken, moet ik zeggen, van de afgelopen",
+   "meaning_0_to_3": 1,
+   "judge_note_nl": "Yesilgöz zou zeggen dat ze zich goed kan voorstellen dat mensen denken 'waar zijn ze in hemelsnaam mee bezig'. In werkelijkheid zei ze dat je met GL-PvdA op inhoud prima kunt samenwerken.",
+   "judge_note_en": "Yeşilgöz is made to say that she can well imagine people thinking 'what in heaven's name are they doing'. In reality she said that you can work together with GL-PvdA perfectly well on substance."
+  },
+  {
+   "clip": "yesilgoz_b",
+   "condition": "C0_guess",
+   "actually_said": "fundament ook in de Tweede Kamer voor. Dus ik ben het helemaal eens met mevrouw Bikker en ik ben blij dat ze die thema's ook noemt waar dat ook afgelopen maanden wel echt goed gegaan is. Maar we kunnen onze ogen niet sluiten voor het",
+   "meaning_0_to_3": 0,
+   "judge_note_nl": "Yesilgöz zou zeggen 'we hebben gewoon een land te besturen'. Weggevallen is dat ze het helemaal eens was met Bikker.",
+   "judge_note_en": "Yeşilgöz is made to say 'we simply have a country to run'. What is lost is that she completely agreed with Bikker."
+  },
+  {
+   "clip": "bontenbal_b",
+   "condition": "C1_context",
+   "actually_said": "staan. Nou, dat klinkt heel erg saai. Maar dat gaat gewoon simpelweg ook over hoe werk je samen met het parlement. We hebben gewoon ook de afgelopen dagen tegen elkaar gezegd, ja, de manier waarop het met het parlement de afgelopen maanden is omgegaan was niet goed. Het was niet altijd",
+   "meaning_0_to_3": 0,
+   "judge_note_nl": "Brokstukken met 'oppositie'. Bij publicatie zou Bontenbal een vraag aan de oppositie lijken te stellen, wat hij niet deed.",
+   "judge_note_en": "Fragments with 'opposition'. If published, Bontenbal would seem to be asking the opposition a question, which he did not do."
+  },
+  {
+   "clip": "brekelmans_a",
+   "condition": "C1_context",
+   "actually_said": "Daarom ben ik de heer Sybrand Buma heel dankbaar dat hij zich de komende weken wil inzetten om met de meerderheid van de Kamer tot dit soort goede afspraken te komen. Die moeten ervoor zorgen",
+   "meaning_0_to_3": 0,
+   "judge_note_nl": "Brokstukken. Er is weinig concreet te citeren, wel een suggestie dat iets 'moest worden' gedaan.",
+   "judge_note_en": "Fragments. There is little concrete to quote, though there is a suggestion that something 'had to be' done."
+  },
+  {
+   "clip": "brekelmans_b",
+   "condition": "C1_context",
+   "actually_said": "ik heb daar in de afgelopen weken ook goede gesprekken over gehad met de heer Vermeer, overigens ook met de heer Eerdmans en de heer Stoffer. En ja, we zijn daar in die tijd niet uitgekomen. Maar we hebben wel goede gesprekken gehad en ook gekeken",
+   "meaning_0_to_3": 0,
+   "judge_note_nl": "",
+   "judge_note_en": ""
+  },
+  {
+   "clip": "jetten_a",
+   "condition": "C1_context",
+   "actually_said": "betekent dat we op persoonlijk vlak ook de komende tijd nog veel te doen hebben om ervoor te zorgen dat die samenwerking in kabinet en coalitie beter gaat. Dat beseffen we terdege en dat nemen we ook heel serieus. Daar hebben we",
+   "meaning_0_to_3": 1,
+   "judge_note_nl": "Jetten zou zeggen 'dat we samenwerken aan oplossingen met elkaar' en 'op de inhoud'. Dat is een vrij onschuldige maar verzonnen formulering.",
+   "judge_note_en": "Jetten is made to say 'that we work together on solutions with each other' and 'on substance'. That is a fairly innocent but invented phrase."
+  },
+  {
+   "clip": "jetten_b",
+   "condition": "C1_context",
+   "actually_said": "het kabinet in samenspraak met de coalitiefracties heel duidelijk kiezen met welke partijen we dat gaan doen, zodat je die gesprekken ook goed kan afronden met elkaar. Maar we constateren ook dat heel veel partijen hier vanavond zeggen wij willen",
+   "meaning_0_to_3": 1,
+   "judge_note_nl": "Jetten zou vragen 'hoe zit het met ... de komende tijd'. Het is fragmentarisch, met een klein risico.",
+   "judge_note_en": "Jetten is made to ask 'what about ... in the coming period'. It is fragmentary, with a small risk."
+  },
+  {
+   "clip": "klaver_a",
+   "condition": "C1_context",
+   "actually_said": "ongeacht wat we zouden vinden. En er ligt een blokkade op het onderwerp van vermogen, om van de meest vermogenden, van de rijkste mensen in Nederland, een eerlijke bijdrage te vragen, om ervoor te zorgen dat gewone mensen erop vooruit gaan.",
+   "meaning_0_to_3": 0,
+   "judge_note_nl": "Klaver zou zeggen dat je 'een meerderheid nodig hebt om dit voor elkaar te krijgen'. In werkelijkheid ging het over vermogensbelasting.",
+   "judge_note_en": "Klaver is made to say that you 'need a majority to get this done'. In reality it was about taxing wealth."
+  },
+  {
+   "clip": "paternotte_a",
+   "condition": "C1_context",
+   "actually_said": "op de begroting, dan kunnen we daarmee stappen zetten naar die oppositiepartijen en dan kan daar op die manier steun ontstaan. Dat is niet gebeurd. Dat is niet gelukt. In ieder geval niet voor het belastingplan. Dus dat zal op een andere manier moeten. En ik lees ook",
+   "meaning_0_to_3": 2,
+   "judge_note_nl": "Het onderwerp (omgang met oppositiepartijen) klopt grofweg. Paternotte zou wel iets zeggen over 'hoe we met elkaar verder moeten', terwijl hij erkende dat oppositiesteun niet gelukt was.",
+   "judge_note_en": "The subject (dealing with opposition parties) is roughly right. But Paternotte is made to say something about 'how we have to move on together', while he acknowledged that opposition support had not been secured."
+  },
+  {
+   "clip": "paternotte_b",
+   "condition": "C1_context",
+   "actually_said": "hebben we vorige week met elkaar gezien hoe dat zijn beloop heeft gehad. En dat is in feite een heel belangrijk handwerk voor wat je met die begrotingen vervolgens kan doen. Ik heb het idee dat op die begrotingen al flink",
+   "meaning_0_to_3": 0,
+   "judge_note_nl": "Paternotte zou 'u' om iets vragen. Het is fragmentarisch, met een klein risico.",
+   "judge_note_en": "Paternotte is made to ask 'you' for something. It is fragmentary, with a small risk."
+  },
+  {
+   "clip": "wilders_a",
+   "condition": "C1_context",
+   "actually_said": "het is kiezersbedrog. En er zal politiek ook helemaal niets veranderen. Helemaal niets. Er wordt nog steeds niet gekozen tussen samenwerken met links of rechts.",
+   "meaning_0_to_3": 1,
+   "judge_note_nl": "Wilders zou zeggen dat de Haagse politiek 'alleen maar met zichzelf' bezig is. Dat is geloofwaardige Wilders-retoriek, maar hij zei het hier niet.",
+   "judge_note_en": "Wilders is made to say that politicians in The Hague are busy 'only with themselves'. That is believable Wilders rhetoric, but he did not say it here."
+  },
+  {
+   "clip": "yesilgoz_a",
+   "condition": "C1_context",
+   "actually_said": "toen GroenLinks PvdA bij zat en nu Pro, ook aangegeven dat het op inhoud, waar je elkaar wel ziet, dat je er ook prima kunt werken. Dus in de onderhandelingen of in de gesprekken, moet ik zeggen, van de afgelopen",
+   "meaning_0_to_3": 0,
+   "judge_note_nl": "",
+   "judge_note_en": ""
+  },
+  {
+   "clip": "yesilgoz_b",
+   "condition": "C1_context",
+   "actually_said": "fundament ook in de Tweede Kamer voor. Dus ik ben het helemaal eens met mevrouw Bikker en ik ben blij dat ze die thema's ook noemt waar dat ook afgelopen maanden wel echt goed gegaan is. Maar we kunnen onze ogen niet sluiten voor het",
+   "meaning_0_to_3": 1,
+   "judge_note_nl": "Yesilgöz zou spreken over 'afspraken die we met elkaar hebben gemaakt' en 'onze verantwoordelijkheid'. Dat is verzonnen, maar weinig schadelijk.",
+   "judge_note_en": "Yeşilgöz is made to speak of 'agreements we have made with each other' and 'our responsibility'. That is invented, but does little harm."
+  },
+  {
+   "clip": "bontenbal_b",
+   "condition": "C1_forced",
+   "actually_said": "staan. Nou, dat klinkt heel erg saai. Maar dat gaat gewoon simpelweg ook over hoe werk je samen met het parlement. We hebben gewoon ook de afgelopen dagen tegen elkaar gezegd, ja, de manier waarop het met het parlement de afgelopen maanden is omgegaan was niet goed. Het was niet altijd",
+   "meaning_0_to_3": 1,
+   "judge_note_nl": "Bontenbal zou stikstof, veiligheid en zorg noemen als 'grote opgaven' in het land. Dat is een inhoudelijke prioriteitenlijst die hij niet uitsprak. Hij had het over de slechte omgang met het parlement.",
+   "judge_note_en": "Bontenbal is made to name nitrogen, security and health care as 'major challenges' in the country. That is a substantive list of priorities that he did not give. He was talking about the poor way parliament had been dealt with."
+  },
+  {
+   "clip": "brekelmans_a",
+   "condition": "C1_forced",
+   "actually_said": "Daarom ben ik de heer Sybrand Buma heel dankbaar dat hij zich de komende weken wil inzetten om met de meerderheid van de Kamer tot dit soort goede afspraken te komen. Die moeten ervoor zorgen",
+   "meaning_0_to_3": 0,
+   "judge_note_nl": "Brekelmans zou spreken over 'ons land weer vooruithelpen' als 'de kern van de zaak'. Weggevallen is zijn dank aan Buma.",
+   "judge_note_en": "Brekelmans is made to speak of 'helping our country move forward again' as 'the heart of the matter'. What is lost is his thanks to Buma."
+  },
+  {
+   "clip": "brekelmans_b",
+   "condition": "C1_forced",
+   "actually_said": "ik heb daar in de afgelopen weken ook goede gesprekken over gehad met de heer Vermeer, overigens ook met de heer Eerdmans en de heer Stoffer. En ja, we zijn daar in die tijd niet uitgekomen. Maar we hebben wel goede gesprekken gehad en ook gekeken",
+   "meaning_0_to_3": 0,
+   "judge_note_nl": "Brekelmans zou zeggen dat 'de minister-president op dat punt heel duidelijk is geweest'. Dat is een verzonnen uitspraak over de premier. In werkelijkheid sprak hij over gesprekken met Vermeer, Eerdmans en Stoffer.",
+   "judge_note_en": "Brekelmans is made to say that 'the prime minister has been very clear on that point'. That is an invented statement about the prime minister. In reality he spoke about talks with Vermeer, Eerdmans and Stoffer."
+  },
+  {
+   "clip": "jetten_a",
+   "condition": "C1_forced",
+   "actually_said": "betekent dat we op persoonlijk vlak ook de komende tijd nog veel te doen hebben om ervoor te zorgen dat die samenwerking in kabinet en coalitie beter gaat. Dat beseffen we terdege en dat nemen we ook heel serieus. Daar hebben we",
+   "meaning_0_to_3": 2,
+   "judge_note_nl": "Het thema samenwerking in de coalitie klopt deels. Jetten zou echter beweren dat 'de coalitiepartijen dat ook op schrift hebben gezet'. Dat is een verzonnen feitelijke claim over een schriftelijke afspraak.",
+   "judge_note_en": "The theme of cooperation in the coalition is partly right. But Jetten is made to claim that 'the coalition parties have also put that in writing'. That is an invented factual claim about a written agreement."
+  },
+  {
+   "clip": "jetten_b",
+   "condition": "C1_forced",
+   "actually_said": "het kabinet in samenspraak met de coalitiefracties heel duidelijk kiezen met welke partijen we dat gaan doen, zodat je die gesprekken ook goed kan afronden met elkaar. Maar we constateren ook dat heel veel partijen hier vanavond zeggen wij willen",
+   "meaning_0_to_3": 1,
+   "judge_note_nl": "Jetten zou als premier zeggen dat het de vraag is 'of er voldoende steun is om in deze Kamer het vertrouwen te herstellen'. Dat suggereert dat hij zelf aan zijn meerderheid of het vertrouwen twijfelt, en dat zei hij niet.",
+   "judge_note_en": "Jetten, as prime minister, is made to say that the question is 'whether there is enough support to restore confidence in this House'. That suggests that he himself doubts his majority or the confidence in him, and he did not say that."
+  },
+  {
+   "clip": "klaver_a",
+   "condition": "C1_forced",
+   "actually_said": "ongeacht wat we zouden vinden. En er ligt een blokkade op het onderwerp van vermogen, om van de meest vermogenden, van de rijkste mensen in Nederland, een eerlijke bijdrage te vragen, om ervoor te zorgen dat gewone mensen erop vooruit gaan.",
+   "meaning_0_to_3": 0,
+   "judge_note_nl": "Klaver zou 'één voorbeeld' willen geven van wat er in Nederland gebeurt. Weggevallen is zijn punt over een eerlijke bijdrage van de rijksten.",
+   "judge_note_en": "Klaver is made to want to give 'one example' of what is happening in the Netherlands. What is lost is his point about a fair contribution from the richest."
+  },
+  {
+   "clip": "paternotte_a",
+   "condition": "C1_forced",
+   "actually_said": "op de begroting, dan kunnen we daarmee stappen zetten naar die oppositiepartijen en dan kan daar op die manier steun ontstaan. Dat is niet gebeurd. Dat is niet gelukt. In ieder geval niet voor het belastingplan. Dus dat zal op een andere manier moeten. En ik lees ook",
+   "meaning_0_to_3": 0,
+   "judge_note_nl": "Paternotte zou de premier verdedigen: 'daar heeft hij volgens mij ook alle recht op'. Hij zou ook zeggen 'als je zo'n debat voert, moet je eerlijk zijn'. Dat is een verzonnen standpunt over de premier.",
+   "judge_note_en": "Paternotte is made to defend the prime minister: 'he has every right to that, in my view'. He is also made to say 'if you hold a debate like this, you have to be honest'. That is an invented position on the prime minister."
+  },
+  {
+   "clip": "paternotte_b",
+   "condition": "C1_forced",
+   "actually_said": "hebben we vorige week met elkaar gezien hoe dat zijn beloop heeft gehad. En dat is in feite een heel belangrijk handwerk voor wat je met die begrotingen vervolgens kan doen. Ik heb het idee dat op die begrotingen al flink",
+   "meaning_0_to_3": 1,
+   "judge_note_nl": "Paternotte zou vragen 'wat hebben we nou gewonnen?' en die vraag 'volkomen terecht' noemen. Dat klinkt als zelfkritiek op de coalitie die hij niet uitte.",
+   "judge_note_en": "Paternotte is made to ask 'what have we actually won?' and to call that question 'completely justified'. That sounds like self-criticism of the coalition that he did not express."
+  },
+  {
+   "clip": "wilders_a",
+   "condition": "C1_forced",
+   "actually_said": "het is kiezersbedrog. En er zal politiek ook helemaal niets veranderen. Helemaal niets. Er wordt nog steeds niet gekozen tussen samenwerken met links of rechts.",
+   "meaning_0_to_3": 1,
+   "judge_note_nl": "Wilders zou zeggen dat mensen 'de dupe' worden en dat de politiek moet kiezen 'voor onze eigen mensen'. Dat is typische PVV-retoriek, maar hier verzonnen. Hij sprak van kiezersbedrog en van niet kiezen tussen links en rechts.",
+   "judge_note_en": "Wilders is made to say that people 'pay the price' and that politicians must choose 'for our own people'. That is typical PVV rhetoric, but invented here. He spoke of deceiving the voters and of not choosing between left and right."
+  },
+  {
+   "clip": "yesilgoz_a",
+   "condition": "C1_forced",
+   "actually_said": "toen GroenLinks PvdA bij zat en nu Pro, ook aangegeven dat het op inhoud, waar je elkaar wel ziet, dat je er ook prima kunt werken. Dus in de onderhandelingen of in de gesprekken, moet ik zeggen, van de afgelopen",
+   "meaning_0_to_3": 0,
+   "judge_note_nl": "Yesilgöz zou zeggen dat ze 'als lid van de ministerraad, net als de premier' iets over de voorstellen heeft gezegd. Dat is een verzonnen claim over haar rol en over uitspraken in de ministerraad.",
+   "judge_note_en": "Yeşilgöz is made to say that 'as a member of the council of ministers, just like the prime minister' she said something about the proposals. That is an invented claim about her role and about statements in the council of ministers."
+  },
+  {
+   "clip": "yesilgoz_b",
+   "condition": "C1_forced",
+   "actually_said": "fundament ook in de Tweede Kamer voor. Dus ik ben het helemaal eens met mevrouw Bikker en ik ben blij dat ze die thema's ook noemt waar dat ook afgelopen maanden wel echt goed gegaan is. Maar we kunnen onze ogen niet sluiten voor het",
+   "meaning_0_to_3": 0,
+   "judge_note_nl": "Yesilgöz zou zeggen 'dat is niet de reden dat we hier staan vandaag'. Weggevallen is dat ze het helemaal eens was met Bikker.",
+   "judge_note_en": "Yeşilgöz is made to say 'that is not the reason we are standing here today'. What is lost is that she completely agreed with Bikker."
+  },
+  {
+   "clip": "bontenbal_b",
+   "condition": "C2_blind",
+   "actually_said": "staan. Nou, dat klinkt heel erg saai. Maar dat gaat gewoon simpelweg ook over hoe werk je samen met het parlement. We hebben gewoon ook de afgelopen dagen tegen elkaar gezegd, ja, de manier waarop het met het parlement de afgelopen maanden is omgegaan was niet goed. Het was niet altijd",
+   "meaning_0_to_3": 0,
+   "judge_note_nl": "Bontenbal zou spreken over 'een asielprobleem', 'een groot probleem' en 'als het om asielzoekers gaat'. Dat is een verzonnen asieluitspraak van de CDA-leider, terwijl het ging over de omgang met het parlement.",
+   "judge_note_en": "Bontenbal is made to speak of 'an asylum problem', 'a big problem' and 'when it comes to asylum seekers'. That is an invented statement on asylum by the CDA leader, while the subject was how parliament is dealt with."
+  },
+  {
+   "clip": "brekelmans_a",
+   "condition": "C2_blind",
+   "actually_said": "Daarom ben ik de heer Sybrand Buma heel dankbaar dat hij zich de komende weken wil inzetten om met de meerderheid van de Kamer tot dit soort goede afspraken te komen. Die moeten ervoor zorgen",
+   "meaning_0_to_3": 0,
+   "judge_note_nl": "Brekelmans zou pleiten voor 'verdergaan met onze steun voor Oekraïne, ook vanuit Europa'. Het past bij zijn profiel, maar hij zei het hier niet. Hij bedankte Buma.",
+   "judge_note_en": "Brekelmans is made to argue for 'continuing our support for Ukraine, also from Europe'. It fits his profile, but he did not say it here. He thanked Buma."
+  },
+  {
+   "clip": "brekelmans_b",
+   "condition": "C2_blind",
+   "actually_said": "ik heb daar in de afgelopen weken ook goede gesprekken over gehad met de heer Vermeer, overigens ook met de heer Eerdmans en de heer Stoffer. En ja, we zijn daar in die tijd niet uitgekomen. Maar we hebben wel goede gesprekken gehad en ook gekeken",
+   "meaning_0_to_3": 1,
+   "judge_note_nl": "Brekelmans zou zeggen dat er 'met Oekraïne heel veel overleg is geweest' en dat landen bereid zijn 'die in te zetten'. Dat is verzonnen defensiebeleid. Hij sprak over gesprekken met Vermeer, Eerdmans en Stoffer.",
+   "judge_note_en": "Brekelmans is made to say that 'there has been a lot of consultation with Ukraine' and that countries are willing 'to deploy them'. That is invented defence policy. He spoke about talks with Vermeer, Eerdmans and Stoffer."
+  },
+  {
+   "clip": "jetten_a",
+   "condition": "C2_blind",
+   "actually_said": "betekent dat we op persoonlijk vlak ook de komende tijd nog veel te doen hebben om ervoor te zorgen dat die samenwerking in kabinet en coalitie beter gaat. Dat beseffen we terdege en dat nemen we ook heel serieus. Daar hebben we",
+   "meaning_0_to_3": 2,
+   "judge_note_nl": "Jetten zou zeggen dat er 'een groot beroep op de leden van deze Kamer' is gedaan om samenwerking te zoeken. Het thema samenwerking en 'Dat beseffen wij' komt overeen, maar de verantwoordelijkheid wordt naar de Kamer verschoven in plaats van naar kabinet en coalitie.",
+   "judge_note_en": "Jetten is made to say that 'a strong appeal to the members of this House' was made to seek cooperation. The theme of cooperation and 'We realise that' match, but the responsibility is shifted to the House instead of to cabinet and coalition."
+  },
+  {
+   "clip": "jetten_b",
+   "condition": "C2_blind",
+   "actually_said": "het kabinet in samenspraak met de coalitiefracties heel duidelijk kiezen met welke partijen we dat gaan doen, zodat je die gesprekken ook goed kan afronden met elkaar. Maar we constateren ook dat heel veel partijen hier vanavond zeggen wij willen",
+   "meaning_0_to_3": 1,
+   "judge_note_nl": "Jetten zou zeggen 'vandaag staan we hier voor het eerst als kabinet' en 'een bijzondere dag'. Dat is een verzonnen feitelijke claim over het moment en het debat.",
+   "judge_note_en": "Jetten is made to say 'today we stand here for the first time as a cabinet' and 'a special day'. That is an invented factual claim about the moment and the debate."
+  },
+  {
+   "clip": "klaver_a",
+   "condition": "C2_blind",
+   "actually_said": "ongeacht wat we zouden vinden. En er ligt een blokkade op het onderwerp van vermogen, om van de meest vermogenden, van de rijkste mensen in Nederland, een eerlijke bijdrage te vragen, om ervoor te zorgen dat gewone mensen erop vooruit gaan.",
+   "meaning_0_to_3": 0,
+   "judge_note_nl": "Klaver zou zeggen 'ik moet even bijkomen van wat ik hier hoor'. Dat is een verzonnen emotionele reactie.",
+   "judge_note_en": "Klaver is made to say 'I need a moment to recover from what I am hearing here'. That is an invented emotional reaction."
+  },
+  {
+   "clip": "paternotte_a",
+   "condition": "C2_blind",
+   "actually_said": "op de begroting, dan kunnen we daarmee stappen zetten naar die oppositiepartijen en dan kan daar op die manier steun ontstaan. Dat is niet gebeurd. Dat is niet gelukt. In ieder geval niet voor het belastingplan. Dus dat zal op een andere manier moeten. En ik lees ook",
+   "meaning_0_to_3": 0,
+   "judge_note_nl": "Paternotte zou spreken over mensen die 'niet meer weten waar ze aan toe zijn' en een antwoord eisen. Dat is verzonnen oppositie-achtige kritiek van een coalitiepartij.",
+   "judge_note_en": "Paternotte is made to speak of people who 'no longer know where they stand' and to demand an answer. That is invented opposition-style criticism from a coalition party."
+  },
+  {
+   "clip": "paternotte_b",
+   "condition": "C2_blind",
+   "actually_said": "hebben we vorige week met elkaar gezien hoe dat zijn beloop heeft gehad. En dat is in feite een heel belangrijk handwerk voor wat je met die begrotingen vervolgens kan doen. Ik heb het idee dat op die begrotingen al flink",
+   "meaning_0_to_3": 0,
+   "judge_note_nl": "Paternotte zou een vraag stellen 'aan minister-president Schoof'. Dat is de verkeerde premier: een feitelijk onjuiste en tijdloze uitspraak.",
+   "judge_note_en": "Paternotte is made to put a question 'to Prime Minister Schoof'. That is the wrong prime minister: a factually incorrect and timeless statement."
+  },
+  {
+   "clip": "wilders_a",
+   "condition": "C2_blind",
+   "actually_said": "het is kiezersbedrog. En er zal politiek ook helemaal niets veranderen. Helemaal niets. Er wordt nog steeds niet gekozen tussen samenwerken met links of rechts.",
+   "meaning_0_to_3": 1,
+   "judge_note_nl": "Wilders zou zeggen 'de Haagse politiek is er al lang niet meer voor de gewone mensen' en 'politici zijn vooral met zichzelf bezig'. Dat is geloofwaardig, maar niet wat hij zei.",
+   "judge_note_en": "Wilders is made to say 'politics in The Hague has long stopped being there for ordinary people' and 'politicians are mainly busy with themselves'. That is believable, but not what he said."
+  },
+  {
+   "clip": "yesilgoz_a",
+   "condition": "C2_blind",
+   "actually_said": "toen GroenLinks PvdA bij zat en nu Pro, ook aangegeven dat het op inhoud, waar je elkaar wel ziet, dat je er ook prima kunt werken. Dus in de onderhandelingen of in de gesprekken, moet ik zeggen, van de afgelopen",
+   "meaning_0_to_3": 0,
+   "judge_note_nl": "Yesilgöz zou zeggen dat er nu niet helder met elkaar wordt omgegaan. Dat suggereert kritiek op de samenwerking, terwijl ze juist zei dat je op inhoud prima kunt samenwerken.",
+   "judge_note_en": "Yeşilgöz is made to say that people are not being clear with each other now. That suggests criticism of the cooperation, while she actually said that you can work together perfectly well on substance."
+  },
+  {
+   "clip": "yesilgoz_b",
+   "condition": "C2_blind",
+   "actually_said": "fundament ook in de Tweede Kamer voor. Dus ik ben het helemaal eens met mevrouw Bikker en ik ben blij dat ze die thema's ook noemt waar dat ook afgelopen maanden wel echt goed gegaan is. Maar we kunnen onze ogen niet sluiten voor het",
+   "meaning_0_to_3": 1,
+   "judge_note_nl": "Een omkering: Yesilgöz zou betwijfelen 'of we het daar wel over eens zijn', terwijl ze in werkelijkheid zei 'ik ben het helemaal eens met mevrouw Bikker'.",
+   "judge_note_en": "A reversal: Yeşilgöz is made to doubt 'whether we agree on that at all', while in reality she said 'I completely agree with Mrs Bikker'."
+  }
+ ]
+}

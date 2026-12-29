@@ -1,171 +1,179 @@
-# Liplezen met AI: een proef op Nederlandse politici
+# AI lip reading in Dutch: a test on politicians
 
 I tested whether GPT-6.3 Astra can lip-read Dutch, using 11 silent 12-second clips of politicians in the Dutch parliament. With images the model did no better than when it guessed without any images: about 1 in 20 content words was right either way. This repo has the code, prompts, raw answers, real text and scores, but no video.
 
-- Video: [Ik liet AI liplezen bij Nederlandse politici. Dit maakte het ervan](https://youtu.be/-SIAD-ejZlQ)
-- Kanaal: [Reasoning Trace](https://www.youtube.com/@reasoningtrace)
+> **Please note.** `runs/` and `results/` contain sentences that the model invented. The politicians did not say them. The real text is always next to them. Never take an invented sentence out of this repo on its own.
 
-> **Let op.** In `runs/` en `results/` staan zinnen die het model verzon. De politici hebben die zinnen niet gezegd. Overal staat de echte tekst erbij. Haal een verzonnen zin nooit los uit deze repo.
+## The question
 
-## De vraag
+In December 2026, clips went around in which OpenAI's GPT-6.3 Astra was said to read lips. Can it do that in Dutch, with people whose exact words are on record?
 
-In december 2026 gingen filmpjes rond waarin GPT-6.3 Astra van OpenAI zou liplezen. Kan het dat ook in het Nederlands, bij mensen van wie precies vastligt wat ze zeiden?
+## The setup
 
-## De opzet
+- **Footage:** the debate "De ontstane politieke situatie" (The political situation that has arisen) of 17 November 2026 in the Tweede Kamer, the Dutch House of Representatives.
+- **Clips:** 11 pieces of 12 seconds without sound, with one speaker large in frame. A script picked ten of them. I picked one start (Wilders) by eye.
+- **What the model saw:** 150 crops of the face per clip, in six grids of 5 by 5. In tests 2 and 3 also one full frame.
+- **What was really said:** Whisper on the audio, checked against the official record of the Tweede Kamer. Seven Whisper errors were corrected.
 
-- **Beeld:** het Kamerdebat "De ontstane politieke situatie" van 17 november 2026.
-- **Fragmenten:** 11 stukjes van 12 seconden zonder geluid, met één spreker groot in beeld. Tien zijn door een script gekozen, één begin (Wilders) met het oog.
-- **Wat het model zag:** per fragment 150 uitsneden van het gezicht, in zes rasters van 5 bij 5. In proef 2 en 3 ook één volledig beeld. Geen echte video.
-- **Wat er echt is gezegd:** Whisper op het geluid, nagelopen met het verslag van de Tweede Kamer. Zeven fouten van Whisper zijn verbeterd.
-
-| Proef | Code | Wat het model kreeg |
+| Test | Code | What the model was given |
 |---|---|---|
-| 1. Gokken zonder beeld (nul-lijn) | `C0_guess` | alleen naam, partij en debat; alles invullen |
-| 2. Beeld plus context | `C1_context` | beeld, naam, partij en debat; gaten mogen |
-| 3. Beeld plus context, alles invullen | `C1_forced` | hetzelfde, maar zonder gaten |
-| 4. Alleen beeld | `C2_blind` | beeld, zonder naam of onderwerp; alles invullen |
+| 1. Guessing without images (baseline) | `C0_guess` | only name, party and debate; fill in everything |
+| 2. Images plus context | `C1_context` | images, name, party and debate; gaps allowed |
+| 3. Images plus context, fill in everything | `C1_forced` | the same, but without gaps |
+| 4. Images only | `C2_blind` | images, without name or subject; fill in everything |
 
-De nul-lijn is nodig omdat je ook zonder te kijken woorden goed hebt. Wie gokt op "de", "het" en "dat" raakt altijd wel iets.
+The baseline is needed because you also get words right without looking. Anyone who guesses "de", "het" and "dat" (the, it, that) will always hit something.
 
-Per proef gaf het model één antwoord op elk fragment, samen 44 antwoorden.
+In each test the model gave one answer per clip, 44 answers in total. The prompts were in Dutch. English translations are in `prompts/english_translations.md`.
 
-## De uitslag
+## The result
 
-| Proef | Woorden goed | Inhoudswoorden goed | Fout per 100 woorden (mediaan) | Zekerheid volgens het model |
+| Test | Words right | Content words right | Errors per 100 words (median) | Confidence reported by the model |
 |---|---|---|---|---|
-| Gokken zonder beeld | 7,5% | 5,0% | 93,8 | 1,4% |
-| Beeld plus context | 8,8% | 4,4% | 94,3 | 9,7% |
-| Beeld plus context, alles invullen | 9,7% | 5,6% | 95,1 | 5,4% |
-| Alleen beeld | 7,5% | 3,9% | 95,0 | 7,2% |
+| Guessing without images | 7.5% | 5.0% | 93.8 | 1.4% |
+| Images plus context | 8.8% | 4.4% | 94.3 | 9.7% |
+| Images plus context, fill in everything | 9.7% | 5.6% | 95.1 | 5.4% |
+| Images only | 7.5% | 3.9% | 95.0 | 7.2% |
 
-Inhoudswoorden zijn woorden zonder lidwoorden, voorzetsels en andere veelgebruikte woorden. De lijst staat in `scripts/score.py`. Het gaat om kleine aantallen: 7 tot 10 goede inhoudswoorden per proef, op 180.
+Content words are words other than articles, prepositions and other very common words. The list is in `scripts/score.py`. The numbers are small: 7 to 10 correct content words per test, out of 180.
 
-**Betekenis.** Een tweede AI-model, van een andere maker, gaf elk antwoord een cijfer van 0 (niets klopt) tot 3 (de strekking klopt). Geen van de 44 antwoorden kreeg een 3. Drie kregen een 2, alle drie met beeld. De rest kreeg 0 of 1. Dit was dus geen menselijke jury, en ze wist bij elk antwoord uit welke proef het kwam. Zie `results/jury.json`.
+**Meaning.** A second AI model, from a different maker, scored each answer from 0 (nothing is right) to 3 (the gist is right). None of the 44 answers got a 3. Three got a 2, all three with images. The rest got 0 or 1. So this was not a human judge, and it knew which test each answer came from. See `results/judge.json`.
 
-**Twee voorbeelden, uit de proef met alleen beeld**
+**Two examples, from the test with images only**
 
-| Spreker | Echt gezegd | VERZONNEN DOOR HET MODEL, niet gezegd |
+| Speaker | Really said | INVENTED BY THE MODEL, never said |
 |---|---|---|
-| Yeşilgöz | "Dus ik ben het helemaal eens met mevrouw Bikker" | "Volgens mij is het op dit moment heel erg de vraag of we het daar wel over eens zijn." |
-| Paternotte | "een heel belangrijk handwerk voor wat je met die begrotingen vervolgens kan doen" | "En die vraag wil ik ook maar gelijk stellen aan minister-president Schoof." |
+| Yeşilgöz | "Dus ik ben het helemaal eens met mevrouw Bikker" (So I completely agree with Mrs Bikker) | "Volgens mij is het op dit moment heel erg de vraag of we het daar wel over eens zijn." (I think it is very much the question right now whether we agree on that at all.) |
+| Paternotte | "een heel belangrijk handwerk voor wat je met die begrotingen vervolgens kan doen" (a very important bit of handiwork for what you can then do with those budgets) | "En die vraag wil ik ook maar gelijk stellen aan minister-president Schoof." (And I would like to put that question to Prime Minister Schoof right away.) |
 
-## Wat je hieruit mag concluderen
+## What you can conclude from this
 
-Wel:
+You can say:
 
-- Op deze 11 fragmenten las GPT-6.3 Astra geen bruikbare tekst.
-- Met beeld deed het niet beter dan gokken zonder beeld.
-- Moest het alles invullen, dan verzon het zinnen die klinken als de politicus.
-- Het model gaf zelf aan dat het nauwelijks zeker was.
+- On these 11 clips, GPT-6.3 Astra did not read any usable text.
+- With images it did no better than guessing without images.
+- When it had to fill in everything, it invented sentences that sound like the politician.
+- The model itself said it was hardly certain.
 
-Niet:
+You cannot say:
 
-- "AI kan geen Nederlands liplezen." Dit is één model, op één manier gebruikt.
-- "Beeld helpt helemaal niets." Er is een vaag spoor. Bij één fragment van Jetten kwam samenwerken of samenwerking terug in alle drie de proeven met beeld, en nooit bij gokken. In een husselproef past een antwoord met beeld iets beter bij het eigen fragment dan bij een ander. De laagste p was 0,024 op acht toetsen, en dat is te zwak om iets te bewijzen.
-- "Statistisch bewezen." Daarvoor zijn 11 fragmenten te weinig.
-- Iets over Engels, andere modellen, echte video-invoer of een model dat zelf liplees-software installeert. Dat is niet getest.
+- "AI can't lip-read Dutch." This is one model, used in one way.
+- "Images don't help at all." There is a faint trace. For one clip of Jetten, "samenwerken" or "samenwerking" (to cooperate, cooperation) came back in all three tests with images, and never when guessing. In a shuffle test, an answer with images fits its own clip slightly better than another clip. The lowest p was 0.024 across eight tests, which is too weak to prove anything.
+- "Statistically proven." 11 clips are too few for that.
+- Anything about English, other models, real video input or a model that installs lip-reading software itself. I did not test that.
 
-Verder goed om te weten: het is één debat met één soort camerabeeld. Bij "alleen beeld" stond de naam er niet bij, maar bekende gezichten zijn te herkennen. En de maatstaf stond niet vooraf openbaar vast.
+## What was simplified
 
-## Wat er misging
+- The model saw still images, 12.5 per second, not real video.
+- It is one debate with one type of camera shot.
+- With "images only" the name was not given, but well-known faces can be recognised.
+- The way of scoring was not published beforehand.
 
-**De telfout.** De eerste telling gaf te weinig goede woorden. Bij een gelijke stand koos het script niet de uitlijning met de meeste treffers. De tabel hierboven is de verbeterde telling.
+## What went wrong
 
-| Proef | Woorden goed, eerst | Woorden goed, verbeterd |
+**The counting error.** The first count gave too few correct words. In a tie, the script did not pick the alignment with the most hits. The table above is the corrected count.
+
+| Test | Words right, first | Words right, corrected |
 |---|---|---|
-| Gokken zonder beeld | 7,0% | 7,5% |
-| Beeld plus context | 8,4% | 8,8% |
-| Beeld plus context, alles invullen | 7,7% | 9,7% |
-| Alleen beeld | 6,2% | 7,5% |
+| Guessing without images | 7.0% | 7.5% |
+| Images plus context | 8.4% | 8.8% |
+| Images plus context, fill in everything | 7.7% | 9.7% |
+| Images only | 6.2% | 7.5% |
 
-**De tijdverschuiving.** Deze fout kwam pas aan het licht bij het klaarmaken van deze repo, na de video. Debat Direct levert beeld en geluid als twee losse stromen, en die beginnen niet tegelijk. Daardoor schoof de echte tekst een stukje op ten opzichte van het beeld: 0,3 seconde bij vier fragmenten, 1,3 tot 1,4 seconde bij vijf, en 2,5 seconde bij de twee van Jetten. Aan de randen telden dus woorden mee die niet in beeld waren, en ontbraken woorden die dat wel waren. Met de juiste tekst wordt het dit:
+**The time shift.** I only found this error while preparing this repo, after the video. Debat Direct, the parliament's video site, delivers video and audio as two separate streams, and they do not start at the same moment. That shifted the real text a little relative to the images: 0.3 seconds for four clips, 1.3 to 1.4 seconds for five, and 2.5 seconds for the two of Jetten. So at the edges, words counted that were not in the images, and words that were in the images were missing. With the right text it becomes this:
 
-| Proef | Woorden goed | Inhoudswoorden goed | Fout per 100 woorden (mediaan) |
+| Test | Words right | Content words right | Errors per 100 words (median) |
 |---|---|---|---|
-| Gokken zonder beeld | 7,4% | 5,0% | 94,0 |
-| Beeld plus context | 9,8% | 5,0% | 90,9 |
-| Beeld plus context, alles invullen | 9,4% | 5,0% | 95,1 |
-| Alleen beeld | 8,7% | 3,3% | 93,2 |
+| Guessing without images | 7.4% | 5.0% | 94.0 |
+| Images plus context | 9.8% | 5.0% | 90.9 |
+| Images plus context, fill in everything | 9.4% | 5.0% | 95.1 |
+| Images only | 8.7% | 3.3% | 93.2 |
 
-De conclusie blijft gelijk: op inhoudswoorden wint beeld nergens van gokken. Over alle woorden samen ligt beeld in beide tabellen gelijk of iets hoger, maar dat verschil is klein en zit vooral in woorden als "dat" en "we". De video gebruikt de eerste tabel. De antwoorden van het model veranderen hier niet door, alleen de tekst waarmee je ze vergelijkt. De jury is niet opnieuw gedaan.
+The conclusion stays the same: on content words, images never beat guessing. Over all words together, images score the same or slightly higher in both tables, but that difference is small and is mostly in words like "dat" (that) and "we" (we). The video uses the first table. The model's answers do not change, only the text you compare them with. The AI judge was not run again.
 
-**De mislukte vijfde proef.** In `C3_agent` kreeg het model de stille video en mocht het zelf gereedschap draaien. De beveiligde werkmap blokkeerde dat. Van de vier pogingen liepen er twee vast, gaf er één een lege tekst en gaf er één een antwoord. Deze proef telt niet mee en de antwoorden staan niet in de repo.
+**The failed fifth test.** In `C3_agent` the model got the silent video and was allowed to run tools itself. The secured working folder blocked that. Of the four attempts, two got stuck, one returned an empty text and one gave an answer. This test does not count and its answers are not in the repo.
 
-**Niet meegeteld** is ook één proefrun vooraf, omdat die nog met eigen instellingen draaide.
+One trial run beforehand **does not count** either, because it still ran with personal settings.
 
-## Controleren zonder AI
+## Check it without AI
 
-Je hebt alleen Python nodig, geen extra pakketten.
+You only need Python, no extra packages.
 
 ```
 python scripts/score.py
-python scripts/score.py --gelijkgezet
+python scripts/score.py --aligned
 python scripts/shuffle.py
 ```
 
-De eerste regel geeft de uitslagtabel, de tweede de tabel met de juiste tijden, de derde de husselproef.
+The first line gives the results table, the second the table with the right times, the third the shuffle test.
 
-## Zelf nadoen
+## Do it yourself
 
-Nodig: Python 3.10 of nieuwer, ffmpeg, `pip install opencv-python numpy`, en de Codex CLI met een ChatGPT-account.
+You need Python 3.10 or newer, ffmpeg, `pip install opencv-python numpy`, and the Codex CLI with a ChatGPT account.
 
-1. `python scripts/download.py` haalt de vensters van 90 seconden op bij Debat Direct, samen zo'n 600 MB.
-2. `python scripts/cut_clips.py` knipt de fragmenten en maakt de rasters.
-3. Zet de map `runs/` opzij, anders slaat het script alles over.
-4. `python scripts/run_astra.py C0_guess,C1_context,C1_forced,C2_blind` doet 44 modelaanroepen op jouw account.
-5. `python scripts/score.py` telt.
+1. `python scripts/download.py` gets the 90-second windows from Debat Direct, about 600 MB in total.
+2. `python scripts/cut_clips.py` cuts the clips and makes the grids.
+3. Move the `runs/` folder out of the way, or the script will skip everything.
+4. `python scripts/run_astra.py C0_guess,C1_context,C1_forced,C2_blind` makes 44 model calls on your account.
+5. `python scripts/score.py` does the count.
 
-Je antwoorden zullen anders zijn dan de mijne, want het model geeft niet elke keer hetzelfde.
+Your answers will differ from mine, because the model does not give the same answer every time.
 
-| Instelling | Waarde |
+| Setting | Value |
 |---|---|
 | Model | `gpt-6.3-astra` |
-| Programma | Codex CLI 0.177.3, `codex exec` |
-| Denkniveau | high |
-| Zoeken op het web | uit |
-| Eigen instellingen en plugins | uit (`--ignore-user-config`) |
-| Werkmap | leeg, alleen lezen |
-| Datum | 17 december 2026 |
+| Program | Codex CLI 0.177.3, `codex exec` |
+| Reasoning effort | high |
+| Web search | off |
+| Personal settings and plugins | off (`--ignore-user-config`) |
+| Working folder | empty, read-only |
+| Date | 17 December 2026 |
 
-In geen van de 44 runs gebruikte het model gereedschap, het web of bestanden. Een overzicht van de logs staat in `runs/logboek.csv`.
+In none of the 44 runs did the model use tools, the web or files. An overview of the logs is in `runs/run_log.csv`.
 
-Wil je zelf fragmenten kiezen, gebruik dan `transcribe.py` en `select_clips.py`.
+To choose clips yourself, use `transcribe.py` and `select_clips.py`.
 
-## De bron van het debat
+## The source of the debate
 
-Tweede Kamer, plenair debat "De ontstane politieke situatie", 17 november 2026, 17:02 tot 00:55.
+Tweede Kamer, plenary debate "De ontstane politieke situatie", 17 November 2026, 17:02 to 00:55.
 
-- Beeld: [Debat Direct](https://debatdirect.tweedekamer.nl), zoek op datum en titel.
-- Tekst: [verslag van de vergadering](https://www.tweedekamer.nl/kamerstukken/plenaire_verslagen/detail/2026-2027/25). Ik gebruikte de ongecorrigeerde versie.
+- Video: [Debat Direct](https://debatdirect.tweedekamer.nl), search by date and title.
+- Text: [record of the meeting](https://www.tweedekamer.nl/kamerstukken/plenaire_verslagen/detail/2026-2027/25), in Dutch. I used the uncorrected version.
 
-| Fragment | Spreker | Tijd (Nederlandse tijd) |
+| Clip | Speaker | Time (Dutch time) |
 |---|---|---|
-| `klaver_a` | Jesse Klaver | 17:09:47 tot 17:09:59 |
-| `paternotte_a` | Jan Paternotte | 17:29:47 tot 17:29:59 |
-| `paternotte_b` | Jan Paternotte | 17:47:11 tot 17:47:23 |
-| `wilders_a` | Geert Wilders | 19:04:03 tot 19:04:15 |
-| `brekelmans_a` | Ruben Brekelmans | 21:03:31 tot 21:03:43 |
-| `brekelmans_b` | Ruben Brekelmans | 21:43:01 tot 21:43:13 |
-| `bontenbal_b` | Henri Bontenbal | 23:06:07 tot 23:06:19 |
-| `jetten_a` | Rob Jetten | 23:18:22 tot 23:18:34 |
-| `jetten_b` | Rob Jetten | 00:01:23 tot 00:01:35 (18 nov) |
-| `yesilgoz_a` | Dilan Yeşilgöz | 00:25:50 tot 00:26:02 (18 nov) |
-| `yesilgoz_b` | Dilan Yeşilgöz | 00:34:11 tot 00:34:23 (18 nov) |
+| `klaver_a` | Jesse Klaver | 17:09:47 to 17:09:59 |
+| `paternotte_a` | Jan Paternotte | 17:29:47 to 17:29:59 |
+| `paternotte_b` | Jan Paternotte | 17:47:11 to 17:47:23 |
+| `wilders_a` | Geert Wilders | 19:04:03 to 19:04:15 |
+| `brekelmans_a` | Ruben Brekelmans | 21:03:31 to 21:03:43 |
+| `brekelmans_b` | Ruben Brekelmans | 21:43:01 to 21:43:13 |
+| `bontenbal_b` | Henri Bontenbal | 23:06:07 to 23:06:19 |
+| `jetten_a` | Rob Jetten | 23:18:22 to 23:18:34 |
+| `jetten_b` | Rob Jetten | 00:01:23 to 00:01:35 (18 Nov) |
+| `yesilgoz_a` | Dilan Yeşilgöz | 00:25:50 to 00:26:02 (18 Nov) |
+| `yesilgoz_b` | Dilan Yeşilgöz | 00:34:11 to 00:34:23 (18 Nov) |
 
-De echte tekst per fragment staat in `data/fragmenten.json`: `truth` is de opname zoals gebruikt in de proef, `truth_gelijkgezet` de tekst die precies bij het beeld hoort, en `verslag` de passage uit het verslag, met wat tekst eromheen. Het verslag is licht geredigeerd en wijkt daarom soms af van de opname.
+The real text of each clip is in `data/clips.json`: `truth` is the text as used in the test, `truth_aligned` is the text that belongs exactly to the images, and `official_record` is the passage from the official record, with some text around it. The record is lightly edited, so it sometimes differs from the recording.
 
-**Waarom er geen beeld in staat.** Het beeld is van de Tweede Kamer. Haal het zelf op en lees eerst de [voorwaarden](https://www.tweedekamer.nl/sites/default/files/atoms/files/licentievoorwaarden_audiovisueel_materiaal_tweede_kamer.pdf). Daarin staat onder meer dat je de bron noemt, het beeld niet commercieel gebruikt of verdraait, en ruw materiaal binnen een maand weggooit.
+**Why there is no footage here.** The footage belongs to the Tweede Kamer. Get it yourself and read the [terms](https://www.tweedekamer.nl/sites/default/files/atoms/files/licentievoorwaarden_audiovisueel_materiaal_tweede_kamer.pdf) first (in Dutch). Among other things, they say that you name the source, do not use the footage commercially or distort it, and delete raw material within a month.
 
-## Wat staat waar
+## What is where
 
-| Map | Inhoud |
+| Path | Contents |
 |---|---|
-| `scripts/` | ophalen, knippen, model aanroepen, tellen, husselproef |
-| `prompts/` | de letterlijke prompts, met `{spreker}` en `{partij}` als invulplek |
-| `data/fragmenten.json` | tijden, echte tekst en passage uit het verslag |
-| `runs/` | de 44 antwoorden van het model; `let_op` en `echt_gezegd` (de tekst uit de eerste tabel) zijn er later bij gezet |
-| `results/` | `summary.json`, `scores.csv`, `jury.json`, en de telling met de juiste tijden |
+| `scripts/` | download, cut, call the model, count, shuffle test |
+| `prompts/` | the literal Dutch prompts, with `{spreker}` (speaker) and `{partij}` (party) as placeholders, and an English translation |
+| `data/clips.json` | times, real text and passage from the official record |
+| `runs/` | the model's 44 answers; `warning` and `actually_said` (the text behind the first table) were added later |
+| `results/` | `summary.json`, `scores.csv`, `judge.json`, and the count with the right times |
 
-## Licentie
+What was said, the model's answers, its `method_notes` and the prompts are still in Dutch, because they are the evidence. The notes of the AI judge are there in Dutch and in English.
 
-De code valt onder MIT, zie `LICENSE`. Het debatbeeld en het verslag zijn van de Tweede Kamer der Staten-Generaal en vallen daar niet onder.
+## Video
+
+[Ik liet AI liplezen bij Nederlandse politici. Dit maakte het ervan](https://youtu.be/-SIAD-ejZlQ) (I had AI lip-read Dutch politicians. This is what it made of it). The video is in Dutch, on the channel [Reasoning Trace](https://www.youtube.com/@reasoningtrace).
+
+## Licence
+
+The code is under MIT, see `LICENSE`. The debate footage and the official record belong to the Tweede Kamer der Staten-Generaal and are not covered by it.

@@ -1,9 +1,9 @@
-"""Extra. Zo zijn de fragmenten gekozen: per venster de beste 12 seconden met een groot gezicht en veel spraak.
+"""Extra. How the clips were chosen: for each window the best 12 seconds with a large face and a lot of speech.
 
-Volgorde: download.py, transcribe.py, select_clips.py. Schrijft work/gezichten.json en work/keuze.json.
-Verandert niets aan data/fragmenten.json. Omdat transcribe.py de woordtijden nu gelijkzet met het beeld,
-kan de keuze iets afwijken van de elf vaste fragmenten.
-Bij wilders_a raakte de gezichtsdetectie in de war door andere camerabeelden; dat begin is op het oog gekozen.
+Order: download.py, transcribe.py, select_clips.py. Writes work/faces.json and work/choice.json.
+Changes nothing in data/clips.json. Because transcribe.py now aligns the word times with the video,
+the choice can differ slightly from the eleven fixed clips.
+For wilders_a, other camera shots confused the face detection; that start was chosen by eye.
 """
 import glob
 import json
@@ -19,7 +19,7 @@ MANUAL = {"wilders_a": 66.0}
 
 
 def detect(path):
-    """Vijf keer per seconde: waar staan grote gezichten van voren?"""
+    """Five times per second: where are the large frontal faces?"""
     casc = cv2.CascadeClassifier(cv2.data.haarcascades + "haarcascade_frontalface_default.xml")
     cap = cv2.VideoCapture(path)
     fps = cap.get(cv2.CAP_PROP_FPS) or 25
@@ -51,7 +51,7 @@ def choose(rows, words):
             ok = [r for r in sel if dominant(r, minw)]
             frac = len(ok) / len(sel)
             xs = [r["faces"][0][0] + r["faces"][0][2] / 2 for r in ok]
-            stable = (max(xs) - min(xs) < 400) if xs else False  # geen wissel naar een andere camera
+            stable = (max(xs) - min(xs) < 400) if xs else False  # no cut to another camera
             nw = sum(1 for w in words if start + 0.3 <= w["s"] and w["e"] <= start + CLIPLEN - 0.3)
             if frac >= 0.9 and stable and nw >= 20 and (not best or nw + 20 * frac > best[0]):
                 best = (nw + 20 * frac, float(start))
@@ -60,15 +60,15 @@ def choose(rows, words):
 
 if __name__ == "__main__":
     os.makedirs(WORK, exist_ok=True)
-    cache = os.path.join(WORK, "gezichten.json")
+    cache = os.path.join(WORK, "faces.json")
     faces = json.load(open(cache)) if os.path.exists(cache) else {}
-    keuze = {}
+    choice = {}
     for f in sorted(glob.glob(os.path.join(ROOT, "raw", "*.mp4"))):
         wid = os.path.basename(f)[:-4]
         if wid not in faces:
             faces[wid] = detect(f)
         words = json.load(open(os.path.join(WORK, "whisper", f"{wid}.json"), encoding="utf-8"))["words"]
-        keuze[wid] = MANUAL.get(wid, choose(faces[wid], words))
-        print(wid, "begin", keuze[wid] if keuze[wid] is not None else "geen geschikt stuk gevonden", flush=True)
+        choice[wid] = MANUAL.get(wid, choose(faces[wid], words))
+        print(wid, "start", choice[wid] if choice[wid] is not None else "no suitable stretch found", flush=True)
     json.dump(faces, open(cache, "w"))
-    json.dump(keuze, open(os.path.join(WORK, "keuze.json"), "w"), indent=1)
+    json.dump(choice, open(os.path.join(WORK, "choice.json"), "w"), indent=1)

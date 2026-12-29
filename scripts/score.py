@@ -1,15 +1,15 @@
-"""Stap 4. Telt per antwoord hoeveel woorden kloppen met wat er echt is gezegd. Geen modelaanroepen nodig.
+"""Step 4. Counts for each answer how many words match what was really said. No model calls needed.
 
-Gebruik: python scripts/score.py                 schrijft results/summary.json en results/scores.csv
-         python scripts/score.py --gelijkgezet   zelfde telling, met de tekst die precies bij het beeld hoort
-                                                 (results/summary_gelijkgezet.json en scores_gelijkgezet.csv)
+Usage: python scripts/score.py             writes results/summary.json and results/scores.csv
+       python scripts/score.py --aligned   same count, with the text that belongs exactly to the images
+                                           (results/summary_aligned.json and scores_aligned.csv)
 
-wer         woordfoutratio: (vervangen + gemist + toegevoegd) / echte woorden; kan boven 100% uitkomen
-correct     woorden die op hun plek kloppen, bij de beste uitlijning
-precision   welk deel van de woorden van het model klopt
-recall      welk deel van de echte woorden het model had
-content_*   hetzelfde zonder lidwoorden, voorzetsels en andere veelgebruikte woorden (lijst STOP), los van volgorde
-mean_conf   zekerheid die het model zelf opgaf, gemiddeld over de zinnen
+wer         word error rate: (replaced + missed + added) / real words; can go above 100%
+correct     words that are right in their place, in the best alignment
+precision   share of the model's words that are right
+recall      share of the real words that the model had
+content_*   the same without articles, prepositions and other very common words (list STOP), ignoring order
+mean_conf   confidence the model itself reported, averaged over the sentences
 """
 import csv
 import glob
@@ -21,7 +21,7 @@ import sys
 from collections import Counter
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-clips = {c["id"]: c for c in json.load(open(os.path.join(ROOT, "data", "fragmenten.json"), encoding="utf-8"))}
+clips = {c["id"]: c for c in json.load(open(os.path.join(ROOT, "data", "clips.json"), encoding="utf-8"))}
 
 
 def norm(s):
@@ -31,7 +31,7 @@ def norm(s):
 
 
 def align(ref, hyp):
-    """Kleinste aantal bewerkingen; bij gelijke stand de uitlijning met de meeste goede woorden."""
+    """Smallest number of edits; in a tie, the alignment with the most correct words."""
     n, m = len(ref), len(hyp)
     INF = (10**9, 0)
     d = [[INF] * (m + 1) for _ in range(n + 1)]  # (cost, -hits)
@@ -50,6 +50,7 @@ def align(ref, hyp):
     return d[n][m][0], -d[n][m][1]
 
 
+# Dutch articles, prepositions and other very common words
 STOP = set("""de het een en of maar dat die dit deze er is was zijn ben bent wordt worden werd heeft hebben had
 hadden heb kan kunnen zal zullen moet moeten wil willen gaat gaan ga ik je jij u we wij ze zij hij zich mij me ons
 onze uw mijn het in op aan met van voor naar om bij uit over tot door ook niet wel nog al dan als want dus zo te
@@ -63,11 +64,11 @@ def content_overlap(ref, hyp):
 
 
 def main():
-    aligned = "--gelijkgezet" in sys.argv
-    field, suffix = ("truth_gelijkgezet", "_gelijkgezet") if aligned else ("truth", "")
+    aligned = "--aligned" in sys.argv
+    field, suffix = ("truth_aligned", "_aligned") if aligned else ("truth", "")
     os.makedirs(os.path.join(ROOT, "results"), exist_ok=True)
     rows = []
-    for f in sorted(glob.glob(os.path.join(ROOT, "runs", "C[012]_*", "*.json"))):  # C3_agent telt niet mee
+    for f in sorted(glob.glob(os.path.join(ROOT, "runs", "C[012]_*", "*.json"))):  # C3_agent does not count
         r = json.load(open(f, encoding="utf-8"))
         c = clips[r["_clip"]]
         ref, hyp = norm(c[field]), norm(r.get("transcript", ""))
@@ -83,7 +84,7 @@ def main():
             "content_hits": ch, "content_truth": cref, "content_hyp": chyp,
             "mean_conf": round(st.mean(confs), 1) if confs else None,
             "max_conf": max(confs) if confs else None,
-            "echt_gezegd": c[field], "door_model_verzonnen": r.get("transcript", ""),
+            "actually_said": c[field], "invented_by_model": r.get("transcript", ""),
         })
 
     with open(os.path.join(ROOT, "results", f"scores{suffix}.csv"), "w", newline="", encoding="utf-8-sig") as fh:

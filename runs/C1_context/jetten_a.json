@@ -1,6 +1,6 @@
 {
- "let_op": "Dit antwoord is door het model verzonnen of gegokt. De spreker heeft dit niet zo gezegd. Wat er echt is gezegd staat in echt_gezegd.",
- "echt_gezegd": "betekent dat we op persoonlijk vlak ook de komende tijd nog veel te doen hebben om ervoor te zorgen dat die samenwerking in kabinet en coalitie beter gaat. Dat beseffen we terdege en dat nemen we ook heel serieus. Daar hebben we",
+ "warning": "The model invented or guessed this answer. The speaker did not say this. What was really said is in actually_said.",
+ "actually_said": "betekent dat we op persoonlijk vlak ook de komende tijd nog veel te doen hebben om ervoor te zorgen dat die samenwerking in kabinet en coalitie beter gaat. Dat beseffen we terdege en dat nemen we ook heel serieus. Daar hebben we",
  "transcript": "En we moeten […] ook laten zien dat wij […] op de inhoud […]. Dat we ervoor zorgen dat we samenwerken aan oplossingen […] met elkaar […].",
  "sentences": [
   {

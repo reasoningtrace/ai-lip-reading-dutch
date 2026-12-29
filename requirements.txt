@@ -1,4 +1,4 @@
 opencv-python
 numpy
-# alleen voor scripts/transcribe.py:
+# only for scripts/transcribe.py:
 openai-whisper
