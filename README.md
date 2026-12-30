@@ -89,7 +89,7 @@ You cannot say:
 | Images plus context, fill in everything | 9.4% | 5.0% | 95.1 |
 | Images only | 8.7% | 3.3% | 93.2 |
 
-The conclusion stays the same: on content words, no test with images beats guessing in this table. In the first table one did, by a single word (10 against 9). Over all words together, images score the same or slightly higher in both tables, but that difference is small and is mostly in common words like "ook" (also), "met" (with) and "de" (the). The video uses the first table. The model's answers do not change, only the text you compare them with. The AI judge was not run again.
+The conclusion stays the same: on content words, no test with images beats guessing in this table. In the first table one did, by a single word (10 against 9). Over all words together, images score the same or slightly higher in both tables, but that difference is small and is mostly in common words like "ook" (also), "met" (with) and "de" (the). The Dutch video uses the first table, the English video uses the second. The model's answers do not change, only the text you compare them with. The AI judge was not run again.
 
 **The failed fifth test.** In `C3_agent` the model got the silent video and was allowed to run tools itself. The sandboxed working folder blocked that. Of the four attempts, two got stuck, one returned an empty text and one gave an answer. This test does not count and its answers are not in the repo.
 
