@@ -89,7 +89,7 @@ You cannot say:
 | Images plus context, fill in everything | 9.4% | 5.0% | 95.1 |
 | Images only | 8.7% | 3.3% | 93.2 |
 
-The conclusion stays the same: on content words, no test with images beats guessing in this table. In the first table one did, by a single word (10 against 9). Over all words together, images score the same or slightly higher in both tables, but that difference is small and is mostly in common words like "ook" (also), "met" (with) and "de" (the). The Dutch video uses the first table, the English video uses the second. The model's answers do not change, only the text you compare them with. The AI judge was not run again.
+The conclusion stays the same: on content words, no test with images beats guessing in this table. In the first table one did, by a single word (10 against 9). Over all words together, images score the same or slightly higher in both tables, but that difference is small and is mostly in common words like "ook" (also), "met" (with) and "de" (the). The Dutch video uses the first table, the English video uses the second. The English video shows these figures under the name `summary.json`; in this repo they are in `results/summary_aligned.json`. The model's answers do not change, only the text you compare them with. The AI judge was not run again.
 
 **The failed fifth test.** In `C3_agent` the model got the silent video and was allowed to run tools itself. The sandboxed working folder blocked that. Of the four attempts, two got stuck, one returned an empty text and one gave an answer. This test does not count and its answers are not in the repo.
 
@@ -173,6 +173,8 @@ What was said, the model's answers, its `method_notes` and the prompts are still
 ## Video
 
 [Ik liet AI liplezen bij Nederlandse politici. Dit maakte het ervan](https://youtu.be/-SIAD-ejZlQ) (I had AI lip-read Dutch politicians. This is what it made of it). The video is in Dutch, on the channel [Reasoning Trace](https://www.youtube.com/@reasoningtrace).
+
+[I Let AI Read Lips in My Language. This Is What It Heard](https://youtu.be/PIsNM5G8PPU), the English version, on the channel [Reasoning Trace (English)](https://www.youtube.com/@ReasoningTraces).
 
 ## Licence
 
